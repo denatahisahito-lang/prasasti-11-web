@@ -909,8 +909,8 @@ a {
     padding: 16px;
     gap: 10px;
     border-radius: 18px;
-    border: 2px solid rgba(210, 78, 1, 0.2);
-    box-shadow: 0 18px 40px rgba(210, 78, 1, 0.22);
+    border: 2.5px solid var(--orange-800);
+    box-shadow: 0 18px 40px rgba(210, 78, 1, 0.25);
   }
 
   .nav-links.open {
