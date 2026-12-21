@@ -42,6 +42,13 @@ a {
   color: inherit;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--orange-900);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .container {
   width: 100%;
   max-width: 1200px;

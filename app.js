@@ -159,10 +159,13 @@ const modalMeta = document.getElementById('modalMeta');
 const modalDesc = document.getElementById('modalDesc');
 const modalClose = document.getElementById('modalClose');
 
+let lastFocusedElement = null;
+
 document.querySelectorAll('[data-detail]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const info = competitionDetails[btn.dataset.detail];
     if (!info) return;
+    lastFocusedElement = document.activeElement;
     modalTitle.textContent = info.title;
     modalMeta.innerHTML = '';
     modalDesc.innerHTML = `
@@ -173,12 +176,16 @@ document.querySelectorAll('[data-detail]').forEach((btn) => {
     `;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    modalClose.focus();
   });
 });
 
 function closeModal() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
 }
 
 modalClose.addEventListener('click', closeModal);
