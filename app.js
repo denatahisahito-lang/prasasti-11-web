@@ -47,8 +47,9 @@ const competitionDetails = {
   }
 };
 
-function navigateTo(pageId) {
-  const targetId = `page-${pageId}`;
+function navigateTo(pageId, pushHash = false) {
+  const validPage = ['home', 'competition', 'about', 'contact'].includes(pageId) ? pageId : 'home';
+  const targetId = `page-${validPage}`;
   const targetPage = document.getElementById(targetId);
   if (!targetPage) return;
 
@@ -56,8 +57,18 @@ function navigateTo(pageId) {
   targetPage.classList.add('active');
 
   navLinks.forEach((link) => {
-    link.classList.toggle('active', link.dataset.page === pageId);
+    const isActive = link.dataset.page === validPage;
+    link.classList.toggle('active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
   });
+
+  if (pushHash && window.location.hash !== `#${validPage}`) {
+    history.pushState(null, '', `#${validPage}`);
+  }
 
   navMenu.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
@@ -68,9 +79,71 @@ document.addEventListener('click', (e) => {
   const pageTrigger = e.target.closest('[data-page]');
   if (pageTrigger) {
     e.preventDefault();
-    const pageId = pageTrigger.dataset.page;
-    history.replaceState(null, '', `#${pageId}`);
-    navigateTo(pageId);
+    navigateTo(pageTrigger.dataset.page, true);
+    return;
+  }
+
+  // Close mobile menu when clicking outside
+  if (navMenu.classList.contains('open') && !e.target.closest('#navLinks') && !e.target.closest('#navToggle')) {
+    navMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const hash = window.location.hash.replace('#', '');
+  navigateTo(hash || 'home', false);
+});
+
+// Toast helper
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function showToast(message) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+// Copy phone numbers on click
+document.querySelectorAll('.cp-phone').forEach((el) => {
+  el.style.cursor = 'pointer';
+  el.title = 'Klik untuk menyalin nomor';
+  el.addEventListener('click', () => {
+    const num = el.textContent.trim();
+    if (navigator.clipboard && !num.includes('xxx')) {
+      navigator.clipboard.writeText(num).then(() => showToast(`Nomor ${num} disalin!`));
+    }
+  });
+});
+
+// Scroll progress & Back to Top
+const scrollProgress = document.getElementById('scrollProgress');
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+  if (backToTop) backToTop.classList.toggle('visible', scrollTop > 280);
+}, { passive: true });
+
+if (backToTop) {
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// Close modal or mobile menu on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (modal.classList.contains('open')) closeModal();
+    if (navMenu.classList.contains('open')) {
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
   }
 });
 
