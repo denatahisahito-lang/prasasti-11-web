@@ -40,9 +40,9 @@ const competitionDetails = {
     details: [
       ['Hari, Tanggal', 'Jumat, 05 Februari 2027'],
       ['Waktu', '10.00 WIB – Selesai'],
-      ['Tempat', 'Atrium The Park Solo Baru],
-      ['Biaya'],
-      ['CP'],
+      ['Tempat', 'Atrium The Park Solo Baru'],
+      ['Biaya', 'Segera hadir'],
+      ['CP', 'Segera hadir']
     ]
   }
 };
