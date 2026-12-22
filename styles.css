@@ -920,16 +920,29 @@ button:focus-visible {
 }
 
 .footer-social-icons a {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--orange-100);
-  color: var(--orange-900);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #f3e8ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
-  font-weight: 700;
+  overflow: hidden;
+  padding: 4px;
+  transition: transform 0.15s ease;
+}
+
+.footer-social-icons a:hover {
+  transform: translateY(-2px);
+}
+
+.footer-social-icons a img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .footer-note {
