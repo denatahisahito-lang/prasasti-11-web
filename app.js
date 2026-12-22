@@ -8,41 +8,41 @@ const competitionDetails = {
     title: 'Try Out Event',
     desc: 'Kegiatan Try Out Event PRASASTI#11 KEMAS UNS bertujuan membantu siswa SMA/SMK/MA dan Gap Year mempersiapkan diri masuk Perguruan Tinggi Negeri secara offline dengan sistem CBT, dilengkapi Expo Kampus, Food Bazaar, Pembahasan Soal, Games, Awarding, dan Guest Star.',
     details: [
-      ['Hari, Tanggal', 'Minggu, 18 Januari 2027'],
-      ['Biaya', 'Rp30.000'],
+      ['Hari, Tanggal', 'Minggu, 17 Januari 2027'],
+      ['Biaya', 'Rp33.000'],
       ['Tempat', 'SMA Negeri 1 Sukoharjo'],
-      ['CP', 'Amifa (0882003533360)']
+      ['CP', 'FATHIN (088229918390)']
     ]
   },
   futsal: {
     title: 'Futsal Competition',
     desc: 'Turnamen futsal antar SMA/SMK/MA dan SMP/MTs sederajat se-Solo Raya yang bertujuan mengembangkan minat bakat serta menumbuhkan semangat kompetitif dan sportivitas generasi muda.',
     details: [
-      ['Hari, Tanggal', 'Sabtu, 24 Januari – Minggu, 25 Januari 2027'],
+      ['Hari, Tanggal', 'Sabtu, 23 Januari – Minggu, 24 Januari 2027'],
       ['Tempat', 'GOR Bung Karno Sukoharjo'],
       ['Biaya', 'SMA: Rp450.000 / team | SMP: Rp400.000 / team'],
-      ['CP', 'Cahyo (088216534905)']
+      ['CP', 'LILA (085729482896)']
     ]
   },
   pes: {
     title: 'PES Competition',
     desc: 'Turnamen eFootball / PES PRASASTI#11 KEMAS UNS sebagai ajang pembuktian kemampuan dan strategi pemain tingkat regional untuk memperebutkan juara 1, 2, 3, serta Most Valuable Player (MVP).',
     details: [
-      ['Hari, Tanggal', 'Sabtu, 31 Januari 2027'],
-      ['Tempat', 'Lokananta'],
-      ['Biaya', 'Presale 1: 60K | Presale 2: 70K'],
-      ['CP', 'Nasywa (081327644181)']
+      ['Hari, Tanggal', 'Kamis, 04 Februari 2027'],
+      ['Tempat', 'Atrium The Park Solo Baru'],
+      ['Biaya', '1 SLOT: 45K | Bundle 2 SLOT: 80K'],
+      ['CP', 'NANNA (085867848478)']
     ]
   },
   adc: {
     title: 'Acoustic & Dance',
     desc: 'Ajang kompetisi Acoustic dan Dance PRASASTI#11 KEMAS UNS bagi masyarakat umum berusia 15–25 tahun se-Eks Karesidenan Surakarta untuk menunjukkan potensi di bidang seni musik dan seni tari.',
     details: [
-      ['Hari, Tanggal', 'Sabtu, 31 Januari 2027'],
-      ['Waktu', '08.30 WIB – Selesai'],
-      ['Tempat', 'Atrium NEO Solo Grand Mall'],
-      ['Biaya', 'Acoustic: Rp110.000 | Dance: Rp125.000'],
-      ['CP', 'Yunib (085747264162)']
+      ['Hari, Tanggal', 'Jumat, 05 Februari 2027'],
+      ['Waktu', '10.00 WIB – Selesai'],
+      ['Tempat', 'Atrium The Park Solo Baru],
+      ['Biaya'],
+      ['CP'],
     ]
   }
 };
